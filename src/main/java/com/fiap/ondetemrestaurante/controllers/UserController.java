@@ -1,4 +1,4 @@
-package com.fiap.ondetemrestaurante;
+package com.fiap.ondetemrestaurante.controllers;
 
 import com.fiap.ondetemrestaurante.dto.CreateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UserResponse;
