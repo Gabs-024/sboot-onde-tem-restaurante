@@ -2,17 +2,18 @@ package com.fiap.ondetemrestaurante.dto;
 
 import com.fiap.ondetemrestaurante.entity.User;
 import com.fiap.ondetemrestaurante.entity.UserType;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.time.LocalDateTime;
 
 public record UserResponse(
-        Long id,
-        String name,
-        String email,
-        String login,
-        UserType userType,
+        @Schema(example = "1") Long id,
+        @Schema(example = "Maria") String name,
+        @Schema(example = "maria@gmail.com") String email,
+        @Schema(example = "Melriene") String login,
+        @Schema(example = "RESTAURANT_OWNER") UserType userType,
         AddressDTO address,
-        LocalDateTime lastModifiedAt
+        @Schema(example = "2026-12-28T10:30:00") LocalDateTime lastModifiedAt
 ) {
 
     public static UserResponse from(User user) {

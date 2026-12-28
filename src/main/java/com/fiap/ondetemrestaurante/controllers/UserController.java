@@ -1,5 +1,6 @@
 package com.fiap.ondetemrestaurante.controllers;
 
+import com.fiap.ondetemrestaurante.controllers.doc.UserApi;
 import com.fiap.ondetemrestaurante.dto.ChangePasswordRequest;
 import com.fiap.ondetemrestaurante.dto.CreateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UpdateUserRequest;
@@ -18,20 +19,23 @@ import java.util.List;
 @RestController
 @RequestMapping("api/v1/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserApi {
 
     private final UserService userService;
 
+    @Override
     @GetMapping("/{id}")
     public UserResponse findById(@PathVariable Long id) {
         return userService.findById(id);
     }
 
+    @Override
     @GetMapping
     public List<UserResponse> findByName(@RequestParam(defaultValue = "") String name) {
         return userService.findByName(name);
     }
 
+    @Override
     @PostMapping
     public ResponseEntity<UserResponse> create(@Valid @RequestBody CreateUserRequest request) {
         UserResponse response = userService.create(request);
@@ -44,17 +48,20 @@ public class UserController {
         return ResponseEntity.created(location).body(response);
     }
 
+    @Override
     @PutMapping("/{id}")
     public UserResponse update(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest request) {
         return userService.update(id, request);
     }
 
+    @Override
     @PatchMapping("/{id}/password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void changePassword(@PathVariable Long id, @Valid @RequestBody ChangePasswordRequest request) {
         userService.changePassword(id, request);
     }
 
+    @Override
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
