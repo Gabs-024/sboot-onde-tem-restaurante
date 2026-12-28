@@ -43,4 +43,8 @@ public class User {
         this.userType = userType;
         this.address = address;
     }
+
+    public void changePassword(String encodedPassword) {
+        this.password = encodedPassword;
+    }
 }
