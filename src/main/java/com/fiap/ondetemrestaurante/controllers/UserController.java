@@ -1,5 +1,6 @@
 package com.fiap.ondetemrestaurante.controllers;
 
+import com.fiap.ondetemrestaurante.dto.ChangePasswordRequest;
 import com.fiap.ondetemrestaurante.dto.CreateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UpdateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UserResponse;
@@ -46,6 +47,12 @@ public class UserController {
     @PutMapping("/{id}")
     public UserResponse update(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest request) {
         return userService.update(id, request);
+    }
+
+    @PatchMapping("/{id}/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(@PathVariable Long id, @Valid @RequestBody ChangePasswordRequest request) {
+        userService.changePassword(id, request);
     }
 
     @DeleteMapping("/{id}")

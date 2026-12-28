@@ -1,10 +1,12 @@
 package com.fiap.ondetemrestaurante.service;
 
+import com.fiap.ondetemrestaurante.dto.ChangePasswordRequest;
 import com.fiap.ondetemrestaurante.dto.CreateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UpdateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UserResponse;
 import com.fiap.ondetemrestaurante.entity.User;
 import com.fiap.ondetemrestaurante.exception.DuplicateResourceException;
+import com.fiap.ondetemrestaurante.exception.InvalidPasswordException;
 import com.fiap.ondetemrestaurante.exception.ResourceNotFoundException;
 import com.fiap.ondetemrestaurante.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -80,6 +82,17 @@ public class UserService {
         if (userRepository.existsByLogin(login)) {
             throw new DuplicateResourceException("Login já cadastrado");
         }
+    }
+
+    @Transactional
+    public void changePassword(Long id, ChangePasswordRequest request) {
+        User user = getUser(id);
+
+        if (!passwordEncoder.matches(request.currentPassword(), user.getPassword())) {
+            throw new InvalidPasswordException("Senha atual incorreta");
+        }
+
+        user.changePassword(passwordEncoder.encode(request.newPassword()));
     }
 
     private String normalizeEmail(String email) {
