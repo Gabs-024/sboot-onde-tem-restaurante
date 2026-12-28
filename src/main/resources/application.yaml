@@ -13,3 +13,5 @@ spring:
     open-in-view: false
 server:
   port: ${SERVER_PORT:8081}
+springdoc:
+  override-with-generic-response: false
