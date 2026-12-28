@@ -35,5 +35,12 @@ public class User {
     @LastModifiedDate
     private LocalDateTime lastModifiedAt;
 
-
+    public void updateProfile(String name, String email, String login,
+                              UserType userType, Address address) {
+        this.name = name;
+        this.email = email;
+        this.login = login;
+        this.userType = userType;
+        this.address = address;
+    }
 }

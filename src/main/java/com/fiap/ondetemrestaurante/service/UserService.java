@@ -1,6 +1,7 @@
 package com.fiap.ondetemrestaurante.service;
 
 import com.fiap.ondetemrestaurante.dto.CreateUserRequest;
+import com.fiap.ondetemrestaurante.dto.UpdateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UserResponse;
 import com.fiap.ondetemrestaurante.entity.User;
 import com.fiap.ondetemrestaurante.exception.DuplicateResourceException;
@@ -50,6 +51,28 @@ public class UserService {
                 .toList();
     }
 
+    @Transactional
+    public UserResponse update(Long id, UpdateUserRequest request) {
+        User user = getUser(id);
+        String email = normalizeEmail(request.email());
+        validateUniquenessForUpdate(email, request.login(), id);
+
+        user.updateProfile(
+                request.name(),
+                email,
+                request.login(),
+                request.userType(),
+                request.address().toEntity()
+        );
+
+        return UserResponse.from(userRepository.saveAndFlush(user));
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        userRepository.delete(getUser(id));
+    }
+
     private void validateUniqueness(String email, String login) {
         if (userRepository.existsByEmail(email)) {
             throw new DuplicateResourceException("E-mail já cadastrado");
@@ -66,5 +89,14 @@ public class UserService {
     private User getUser(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado: id " + id));
+    }
+
+    private void validateUniquenessForUpdate(String email, String login, Long id) {
+        if (userRepository.existsByEmailAndIdNot(email, id)) {
+            throw new DuplicateResourceException("E-mail já cadastrado");
+        }
+        if (userRepository.existsByLoginAndIdNot(login, id)) {
+            throw new DuplicateResourceException("Login já cadastrado");
+        }
     }
 }
