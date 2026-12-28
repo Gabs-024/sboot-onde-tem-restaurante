@@ -1,6 +1,7 @@
 package com.fiap.ondetemrestaurante.controllers;
 
 import com.fiap.ondetemrestaurante.dto.CreateUserRequest;
+import com.fiap.ondetemrestaurante.dto.UpdateUserRequest;
 import com.fiap.ondetemrestaurante.dto.UserResponse;
 import com.fiap.ondetemrestaurante.service.UserService;
 import jakarta.validation.Valid;
@@ -39,5 +40,10 @@ public class UserController {
                 .toUri();
 
         return ResponseEntity.created(location).body(response);
+    }
+
+    @PutMapping("/{id}")
+    public UserResponse update(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest request) {
+        return userService.update(id, request);
     }
 }
