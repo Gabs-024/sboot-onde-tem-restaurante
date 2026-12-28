@@ -68,6 +68,11 @@ public class UserService {
         return UserResponse.from(userRepository.saveAndFlush(user));
     }
 
+    @Transactional
+    public void delete(Long id) {
+        userRepository.delete(getUser(id));
+    }
+
     private void validateUniqueness(String email, String login) {
         if (userRepository.existsByEmail(email)) {
             throw new DuplicateResourceException("E-mail já cadastrado");
