@@ -8,7 +8,7 @@ CREATE TABLE users (
                        street           VARCHAR(150) NOT NULL,
                        number           VARCHAR(10)  NOT NULL,
                        city             VARCHAR(100) NOT NULL,
-                       zip_code         VARCHAR(9)   NOT NULL,
+                       district         VARCHAR(100) NOT NULL,
                        last_modified_at TIMESTAMP    NOT NULL,
                        CONSTRAINT uk_users_email UNIQUE (email),
                        CONSTRAINT uk_users_login UNIQUE (login),
