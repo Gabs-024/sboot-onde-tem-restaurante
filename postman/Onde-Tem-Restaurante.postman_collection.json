@@ -83,7 +83,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"nome\": \"Luna\",\r\n    \"cpf\": \"66666666666\",\r\n    \"telefone\": \"66666666666\",\r\n    \"email\": \"luna@gmail.com\"\r\n}",
+							"raw": "{\r\n    \"name\": \"Maria\",\r\n    \"email\": \"maria@gmail.com\",\r\n    \"address\": {\r\n        \"street\": \"Rua 2\",\r\n        \"number\": \"264\",\r\n        \"district\": \"Aflitos\",\r\n        \"city\": \"Recife\"\r\n    },\r\n    \"login\": \"Melriene\",\r\n    \"userType\": \"CUSTOMER\",\r\n    \"password\": \"luninha2\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -153,7 +153,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://www.localhost:8081/api/v1/users/2",
+							"raw": "http://www.localhost:8081/api/v1/users/1",
 							"protocol": "http",
 							"host": [
 								"www",
@@ -164,7 +164,7 @@
 								"api",
 								"v1",
 								"users",
-								"2"
+								"1"
 							]
 						}
 					},
@@ -177,7 +177,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"currentPassword\": \"12345678\",\r\n    \"newPassword\": \"244466666\"\r\n}",
+							"raw": "{\r\n    \"currentPassword\": \"luninha2\",\r\n    \"newPassword\": \"12345678\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -185,7 +185,7 @@
 							}
 						},
 						"url": {
-							"raw": "http://localhost:8081/api/v1/users/{id}/password",
+							"raw": "http://localhost:8081/api/v1/users/1/password",
 							"protocol": "http",
 							"host": [
 								"localhost"
@@ -195,7 +195,7 @@
 								"api",
 								"v1",
 								"users",
-								"{id}",
+								"1",
 								"password"
 							]
 						}
@@ -208,7 +208,7 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "localhost:8081/api/v1/users/2",
+							"raw": "localhost:8081/api/v1/users/1",
 							"host": [
 								"localhost"
 							],
@@ -217,7 +217,7 @@
 								"api",
 								"v1",
 								"users",
-								"2"
+								"1"
 							]
 						}
 					},
