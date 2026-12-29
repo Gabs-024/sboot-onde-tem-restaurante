@@ -12,7 +12,7 @@ public record CreateUserRequest(
         @Schema(example = "Maria") @NotBlank @Size(max = 100) String name,
         @Schema(example = "Maria@gmail.com") @NotBlank @Email @Size(max = 255) String email,
         @Schema(example = "Melriene") @NotBlank @Size(max = 50) String login,
-        @Schema(example = "123456") @NotBlank @Size(min = 8, max = 72) String password,
+        @Schema(example = "12345678") @NotBlank @Size(min = 8, max = 72) String password,
         @Schema(example = "RESTAURANT_OWNER") @NotNull UserType userType,
         @NotNull @Valid AddressDTO address
 ) {

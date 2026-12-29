@@ -5,6 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 
 public record LoginRequest(
         @Schema(example = "Melriene") @NotBlank String login,
-        @Schema(example = "123456") @NotBlank String password
+        @Schema(example = "12345678") @NotBlank String password
 ) {
 }
