@@ -22,30 +22,30 @@ login. Tech Challenge da Fase 1 da pós-graduação FIAP.
 ## Como executar
 
 ```bash
-git clone URL_DO_REPOSITORIO
-cd NOME_DA_PASTA
+git clone https://github.com/Gabs-024/sboot-onde-tem-restaurante.git
+cd sboot-onde-tem-restaurante
 cp .env.example .env
 docker compose up --build -d
 ```
 
-A API fica em `http://localhost:8080`. Se a porta estiver ocupada, altere
+A API fica em `http://localhost:8081`. Se a porta estiver ocupada, altere
 `SERVER_PORT` no arquivo `.env`.
 
 Para encerrar: `docker compose down`
 
 ### Variáveis de ambiente
 
-| Variável | Descrição | Exemplo |
-|---|---|---|
-| `DB_NAME` | Nome do banco | `restaurant` |
-| `DB_PORT` | Porta do banco no computador | `5432` |
-| `DB_USER` | Usuário do banco | `restaurant_user` |
-| `DB_PASSWORD` | Senha do banco | `troque_esta_senha` |
-| `SERVER_PORT` | Porta da API no computador | `8080` |
+| Variável | Descrição | Exemplo             |
+|---|---|---------------------|
+| `DB_NAME` | Nome do banco | `restaurant`        |
+| `DB_PORT` | Porta do banco no computador | `5432`              |
+| `DB_USER` | Usuário do banco | `example`   |
+| `DB_PASSWORD` | Senha do banco | `example` |
+| `SERVER_PORT` | Porta da API no computador | `8081`              |
 
 ## Documentação
 
-- Swagger: http://localhost:8080/swagger-ui.html
+- Swagger: http://localhost:8081/swagger-ui.html
 - Especificação OpenAPI: `docs/openapi.yaml`
 - Relatório técnico: `docs/relatorio-tecnico.pdf`
 
@@ -69,4 +69,4 @@ Para encerrar: `docker compose down`
 
 ## Integrante
 
-- SEU NOME - RM000000
+- Gabriel Ferreira de Souza - RM379567
