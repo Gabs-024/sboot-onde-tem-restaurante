@@ -34,6 +34,3 @@ build/
 
 ### Variáveis de ambiente ###
 .env
-
-### DockerFile
-Dockerfile
