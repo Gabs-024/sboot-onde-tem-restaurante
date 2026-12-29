@@ -11,6 +11,9 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+    web:
+      locale: pt_BR
+      locale-resolver: fixed
 server:
   port: ${SERVER_PORT:8081}
 springdoc:
