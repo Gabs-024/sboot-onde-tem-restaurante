@@ -1,0 +1,482 @@
+openapi: 3.1.0
+info:
+  title: Onde Tem Restaurante API
+  description: Gestão de usuários de uma rede de restaurantes
+  version: v1
+servers:
+- url: http://localhost:8081
+  description: Generated server url
+tags:
+- name: Autenticação
+  description: Validação de login
+- name: Usuários
+  description: "Cadastro, consulta, atualização e exclusão"
+paths:
+  /api/v1/users/{id}:
+    get:
+      tags:
+      - Usuários
+      summary: Busca um usuário por id
+      operationId: findById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Usuário encontrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "404":
+          description: Usuário não encontrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Recurso não encontrado
+                status: 404
+                detail: "Usuário não encontrado: id 1"
+    put:
+      tags:
+      - Usuários
+      summary: Atualiza os dados de um usuário
+      description: Não altera a senha.
+      operationId: update
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+        required: true
+      responses:
+        "200":
+          description: Usuário atualizado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          description: Dados inválidos
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Dados inválidos
+                status: 400
+                detail: Um ou mais campos estão inválidos
+                errors:
+                - field: name
+                  message: não deve estar em branco
+        "404":
+          description: Usuário não encontrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Recurso não encontrado
+                status: 404
+                detail: "Usuário não encontrado: id 1"
+        "409":
+          description: E-mail ou login já cadastrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Recurso duplicado
+                status: 409
+                detail: E-mail já cadastrado
+    delete:
+      tags:
+      - Usuários
+      summary: Exclui um usuário
+      operationId: delete
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "204":
+          description: Usuário excluído
+        "404":
+          description: Usuário não encontrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Recurso não encontrado
+                status: 404
+                detail: "Usuário não encontrado: id 1"
+  /api/v1/users:
+    get:
+      tags:
+      - Usuários
+      summary: Busca usuários por nome
+      description: "Aceita parte do nome. Sem o parâmetro, devolve todos."
+      operationId: findByName
+      parameters:
+      - name: name
+        in: query
+        required: false
+        schema:
+          type: string
+          default: ""
+      responses:
+        "200":
+          description: "Lista de usuários, que pode ser vazia"
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserResponse"
+    post:
+      tags:
+      - Usuários
+      summary: Cadastra um usuário
+      operationId: create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserRequest"
+        required: true
+      responses:
+        "201":
+          description: Usuário cadastrado
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          description: Dados inválidos
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Dados inválidos
+                status: 400
+                detail: Um ou mais campos estão inválidos
+                errors:
+                - field: name
+                  message: não deve estar em branco
+        "409":
+          description: E-mail ou login já cadastrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Recurso duplicado
+                status: 409
+                detail: E-mail já cadastrado
+  /api/v1/auth/login:
+    post:
+      tags:
+      - Autenticação
+      summary: Valida login e senha
+      operationId: login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+        required: true
+      responses:
+        "200":
+          description: Credenciais válidas
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Login e/ou senha inválidos
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Não autorizado
+                status: 401
+                detail: Login e/ou senha inválidos
+        "400":
+          description: Dados inválidos
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Dados inválidos
+                status: 400
+                detail: Um ou mais campos estão inválidos
+                errors:
+                - field: name
+                  message: não deve estar em branco
+  /api/v1/users/{id}/password:
+    patch:
+      tags:
+      - Usuários
+      summary: Troca a senha de um usuário
+      operationId: changePassword
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangePasswordRequest"
+        required: true
+      responses:
+        "204":
+          description: Senha alterada
+        "400":
+          description: Senha atual incorreta ou dados inválidos
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              examples:
+                Senha atual incorreta:
+                  description: Senha atual incorreta
+                  value:
+                    title: Senha inválida
+                    status: 400
+                    detail: Senha atual incorreta
+                Dados inválidos:
+                  description: Dados inválidos
+                  value:
+                    title: Dados inválidos
+                    status: 400
+                    detail: Um ou mais campos estão inválidos
+                    errors:
+                    - field: name
+                      message: não deve estar em branco
+        "404":
+          description: Usuário não encontrado
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetail"
+              example:
+                title: Recurso não encontrado
+                status: 404
+                detail: "Usuário não encontrado: id 1"
+components:
+  schemas:
+    AddressDTO:
+      type: object
+      properties:
+        street:
+          type: string
+          example: Rua das Flores
+          maxLength: 150
+          minLength: 0
+        number:
+          type: string
+          example: "187"
+          maxLength: 10
+          minLength: 0
+        district:
+          type: string
+          example: Afogados
+          maxLength: 100
+          minLength: 0
+        city:
+          type: string
+          example: Recife
+          maxLength: 100
+          minLength: 0
+      required:
+      - city
+      - district
+      - number
+      - street
+    UpdateUserRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Maria
+          maxLength: 100
+          minLength: 0
+        email:
+          type: string
+          format: email
+          example: Maria@gmail.com
+          maxLength: 255
+          minLength: 0
+        login:
+          type: string
+          example: Melriene
+          maxLength: 50
+          minLength: 0
+        userType:
+          type: string
+          enum:
+          - RESTAURANT_OWNER
+          - CUSTOMER
+          example: RESTAURANT_OWNER
+        address:
+          $ref: "#/components/schemas/AddressDTO"
+      required:
+      - address
+      - email
+      - login
+      - name
+      - userType
+    ProblemDetail:
+      type: object
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+          format: int32
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        properties:
+          type: object
+          additionalProperties: {}
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: Maria
+        email:
+          type: string
+          example: maria@gmail.com
+        login:
+          type: string
+          example: Melriene
+        userType:
+          type: string
+          enum:
+          - RESTAURANT_OWNER
+          - CUSTOMER
+          example: RESTAURANT_OWNER
+        address:
+          $ref: "#/components/schemas/AddressDTO"
+        lastModifiedAt:
+          type: string
+          format: date-time
+          example: 2026-12-28T10:30:00
+    CreateUserRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Maria
+          maxLength: 100
+          minLength: 0
+        email:
+          type: string
+          format: email
+          example: Maria@gmail.com
+          maxLength: 255
+          minLength: 0
+        login:
+          type: string
+          example: Melriene
+          maxLength: 50
+          minLength: 0
+        password:
+          type: string
+          example: "12345678"
+          maxLength: 72
+          minLength: 8
+        userType:
+          type: string
+          enum:
+          - RESTAURANT_OWNER
+          - CUSTOMER
+          example: RESTAURANT_OWNER
+        address:
+          $ref: "#/components/schemas/AddressDTO"
+      required:
+      - address
+      - email
+      - login
+      - name
+      - password
+      - userType
+    LoginRequest:
+      type: object
+      properties:
+        login:
+          type: string
+          example: Melriene
+          minLength: 1
+        password:
+          type: string
+          example: "12345678"
+          minLength: 1
+      required:
+      - login
+      - password
+    LoginResponse:
+      type: object
+      properties:
+        userId:
+          type: integer
+          format: int64
+          example: 1
+        name:
+          type: string
+          example: Maria
+        userType:
+          type: string
+          enum:
+          - RESTAURANT_OWNER
+          - CUSTOMER
+          example: RESTAURANT_OWNER
+    ChangePasswordRequest:
+      type: object
+      properties:
+        currentPassword:
+          type: string
+          example: "12345678"
+          minLength: 1
+        newPassword:
+          type: string
+          example: "244466666"
+          maxLength: 72
+          minLength: 8
+      required:
+      - currentPassword
+      - newPassword
