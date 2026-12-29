@@ -23,7 +23,7 @@ login. Tech Challenge da Fase 1 da pós-graduação FIAP.
 
 ```bash
 git clone https://github.com/Gabs-024/sboot-onde-tem-restaurante.git
-cd Gabriel_Ferreira_RM379567
+cd sboot-onde-tem-restaurante
 cp .env.example .env
 docker compose up --build -d
 ```
@@ -39,8 +39,8 @@ Para encerrar: `docker compose down`
 |---|---|---------------------|
 | `DB_NAME` | Nome do banco | `restaurant`        |
 | `DB_PORT` | Porta do banco no computador | `5432`              |
-| `DB_USER` | Usuário do banco | `restaurant_user`   |
-| `DB_PASSWORD` | Senha do banco | `troque_esta_senha` |
+| `DB_USER` | Usuário do banco | `example`   |
+| `DB_PASSWORD` | Senha do banco | `example` |
 | `SERVER_PORT` | Porta da API no computador | `8081`              |
 
 ## Documentação
