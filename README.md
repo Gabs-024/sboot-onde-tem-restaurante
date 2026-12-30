@@ -35,13 +35,13 @@ Para encerrar: `docker compose down`
 
 ### Variáveis de ambiente
 
-| Variável | Descrição | Exemplo             |
-|---|---|---------------------|
-| `DB_NAME` | Nome do banco | `restaurant`        |
-| `DB_PORT` | Porta do banco no computador | `5432`              |
-| `DB_USER` | Usuário do banco | `example`   |
-| `DB_PASSWORD` | Senha do banco | `example` |
-| `SERVER_PORT` | Porta da API no computador | `8081`              |
+| Variável      | Descrição                    | Exemplo              |
+|---------------|------------------------------|----------------------|
+| `DB_NAME`     | Nome do banco                | `restaurant`         |
+| `DB_PORT`     | Porta do banco no computador | `5432`               |
+| `DB_USER`     | Usuário do banco             | `example`            |
+| `DB_PASSWORD` | Senha do banco               | `example`            |
+| `SERVER_PORT` | Porta da API no computador   | `8081`               |
 
 ## Documentação
 
@@ -51,15 +51,15 @@ Para encerrar: `docker compose down`
 
 ## Endpoints
 
-| Método | Rota | Descrição |
-|---|---|---|
-| POST | `/api/v1/users` | Cadastra um usuário |
-| GET | `/api/v1/users?name=` | Busca por nome |
-| GET | `/api/v1/users/{id}` | Busca por id |
-| PUT | `/api/v1/users/{id}` | Atualiza os dados, exceto a senha |
-| PATCH | `/api/v1/users/{id}/password` | Troca a senha |
-| DELETE | `/api/v1/users/{id}` | Exclui |
-| POST | `/api/v1/auth/login` | Valida login e senha |
+| Método  | Rota                          | Descrição                         |
+|---------|-------------------------------|-----------------------------------|
+| POST    | `/api/v1/users`               | Cadastra um usuário               |
+| GET     | `/api/v1/users?name=`         | Busca por nome                    |
+| GET     | `/api/v1/users/{id}`          | Busca por id                      |
+| PUT     | `/api/v1/users/{id}`          | Atualiza os dados, exceto a senha |
+| PATCH   | `/api/v1/users/{id}/password` | Troca a senha                     |
+| DELETE  | `/api/v1/users/{id}`          | Exclui                            |
+| POST    | `/api/v1/auth/login`          | Valida login e senha              |
 
 ## Testes
 

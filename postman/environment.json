@@ -1,0 +1,13 @@
+{
+  "id": "c1d6a1de-0f43-4b0e-8d0e-6b0a5a0e2b77",
+  "name": "Onde Tem Restaurante - Local",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
